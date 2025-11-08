@@ -1,4 +1,6 @@
 let notes = [];
+let editingNoteId = null;
+
 const dialog = document.getElementById('noteDialog');
 const titleInput = document.getElementById('noteTitle');
 const contentInput = document.getElementById('noteContent');
@@ -25,12 +27,25 @@ function saveNote(event) {
   const title = titleInput.value.trim();
   const content = contentInput.value.trim();
 
-  notes.unshift({
-    id: generateId(),
-    title,
-    content
-  });
+  if (editingNoteId) {
+    // Update existing Note
+    const noteIndex = notes.findIndex(note => note.id === editingNoteId);
+    notes[noteIndex] = {
+      ...notes[noteIndex],
+      title,
+      content
+    }
 
+  } else {
+    // Add New Note
+    notes.unshift({
+      id: generateId(),
+      title,
+      content
+    });
+  }
+
+  closeNoteDialog();
   saveNotes();
   renderNotes();
 }
@@ -88,7 +103,23 @@ function renderNotes() {
     `).join();
 }
 
-function openNoteDialog() {
+function openNoteDialog(noteId = null) {
+  if (noteId) {
+    // Edit Mode
+    const noteToEdit = notes.find(note => note.id === noteId);
+    editingNoteId = noteId;
+    document.getElementById('dialogTitle').textContent = 'Edit Note';
+    titleInput.value = noteToEdit.title;
+    contentInput.value = noteToEdit.content;
+  }
+  else {
+    // Add Mode
+    editingNoteId = null;
+    document.getElementById('dialogTitle').textContent = 'Add New Note';
+    titleInput.value = '';
+    contentInput.value = '';
+  }
+
   dialog.showModal();
   titleInput.focus();
 }
