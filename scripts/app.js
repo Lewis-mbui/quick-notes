@@ -5,6 +5,25 @@ const contentInput = document.getElementById('noteContent');
 
 function saveNote(event) {
   event.preventDefault();
+
+  const title = titleInput.value.trim();
+  const content = contentInput.value.trim();
+
+  notes.unshift({
+    id: generateId(),
+    title,
+    content
+  });
+
+  saveNotes();
+}
+
+function generateId() {
+  return Date.now().toString();
+}
+
+function saveNotes() {
+  localStorage.setItem('quickNotes', JSON.stringify(notes));
 }
 
 function openNoteDialog() {
