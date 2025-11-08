@@ -26,6 +26,7 @@ function saveNote(event) {
   });
 
   saveNotes();
+  renderNotes();
 }
 
 function generateId() {
